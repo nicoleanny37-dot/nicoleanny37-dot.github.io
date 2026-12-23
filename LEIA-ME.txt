@@ -1,0 +1,5 @@
+Anny's World - versão atualizada
+Pasta a publicar: tudo que está neste ZIP (index.html na raiz = abertura; site/index.html = o portfólio).
+Como publicar: no GitHub, Add file > Upload files, envie Annys-World-Atualizado.zip OU o portfolio-github.zip (a Action instalada descompacta sozinha).
+Arquivos alterados: index.html (final da abertura mais curto) e site/index.html (texto de FP&A, Contato em vinho, narração automática, transições e chegada mais rápidas).
+Não contém senhas, chaves ou tokens.
