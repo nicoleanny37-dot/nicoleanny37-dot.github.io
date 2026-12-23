@@ -1,9 +1,9 @@
-name: Descompactar portfólio
+name: Descompactar
 
 on:
   push:
     paths:
-      - 'portfolio-github.zip'
+      - '*.zip'
   workflow_dispatch:
 
 permissions:
@@ -15,13 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Descompactar o portfólio (abertura na raiz e site na pasta site/)
-        run: unzip -o portfolio-github.zip
+      - name: Descompactar os zips
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] || continue
+            unzip -o "$z"
+            rm -f "$z"
+          done
+          rm -rf __MACOSX
 
       - name: Salvar no repositório
         run: |
-          git config user.name "github-actions"
+          git config user.name "actions-user"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Atualiza o portfólio" || echo "Nada mudou"
+          git commit -m "Atualiza o portfólio" || echo "nada para salvar"
           git push
